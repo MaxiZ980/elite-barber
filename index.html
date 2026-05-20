@@ -4,183 +4,436 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elite Barber</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      background: #0f0f0f;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0a;
       color: white;
-      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #c8a46a;
+      color: black;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h2 {
+      color: #c8a46a;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #c8a46a;
     }
 
     header {
-      height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-      url('https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?q=80&w=1600&auto=format&fit=crop');
+      min-height: 100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1600&auto=format&fit=crop');
       background-size: cover;
       background-position: center;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 20px;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .hero {
+      max-width: 900px;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero span {
+      color: #c8a46a;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
     }
 
     .hero h1 {
-      font-size: 4rem;
-      margin-bottom: 15px;
+      font-size: 5rem;
+      line-height: 1.1;
+      margin: 20px 0;
     }
 
     .hero p {
-      font-size: 1.2rem;
+      color: #d4d4d4;
+      font-size: 1.1rem;
       max-width: 700px;
-      margin: 0 auto 25px;
-      color: #d1d1d1;
+      margin: auto;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      display: inline-block;
-      padding: 14px 28px;
-      background: #c59d5f;
-      color: black;
+      padding: 15px 32px;
+      border-radius: 12px;
       text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: 0.3s;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .primary {
+      background: #c8a46a;
+      color: black;
+    }
+
+    .secondary {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
     }
 
     .btn:hover {
-      opacity: 0.85;
+      transform: translateY(-4px);
     }
 
     section {
-      padding: 80px 10%;
+      padding: 110px 8%;
     }
 
     .section-title {
-      font-size: 2.5rem;
-      margin-bottom: 40px;
       text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #a8a8a8;
     }
 
     .services {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 25px;
     }
 
     .card {
-      background: #1b1b1b;
-      padding: 30px;
-      border-radius: 15px;
-      transition: 0.3s;
+      background: linear-gradient(145deg, #131313, #1c1c1c);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: 24px;
+      transition: 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(200,164,106,0.08);
+      border-radius: 50%;
+      top: -80px;
+      right: -80px;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-10px);
+      border-color: rgba(200,164,106,0.35);
     }
 
     .card h3 {
-      margin-bottom: 10px;
-      color: #c59d5f;
+      color: #c8a46a;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: #cfcfcf;
+      line-height: 1.7;
     }
 
     .about {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       align-items: center;
+      gap: 60px;
     }
 
     .about img {
       width: 100%;
-      border-radius: 20px;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
     }
 
-    .contact {
+    .about-content h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: #c8c8c8;
+      margin-bottom: 25px;
+      line-height: 1.9;
+    }
+
+    .stats {
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .stat h3 {
+      color: #c8a46a;
+      font-size: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.35s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .contact-box {
+      background: linear-gradient(145deg, #121212, #1d1d1d);
+      padding: 60px;
+      border-radius: 28px;
       text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-box h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-box p {
+      color: #cfcfcf;
+      margin-bottom: 15px;
+      font-size: 1.05rem;
     }
 
     footer {
+      padding: 35px;
       text-align: center;
-      padding: 25px;
-      background: #080808;
-      color: #888;
+      color: #8f8f8f;
+      border-top: 1px solid rgba(255,255,255,0.08);
     }
 
-    @media(max-width: 768px) {
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 900px) {
       .hero h1 {
-        font-size: 2.8rem;
+        font-size: 3.5rem;
       }
 
-      .hero p {
-        font-size: 1rem;
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .section-title h2,
+      .about-content h2,
+      .contact-box h2 {
+        font-size: 2.2rem;
+      }
+
+      .contact-box {
+        padding: 40px 25px;
       }
     }
   </style>
 </head>
 <body>
 
+  <nav>
+    <h2>Elite Barber</h2>
+
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+
   <header>
     <div class="hero">
-      <h1>Elite Barber</h1>
-      <p>Moderner Barber Shop für präzise Haarschnitte, Bartpflege und einen professionellen Look.</p>
-      <a href="#contact" class="btn">Termin vereinbaren</a>
+      <span>Premium Barber Experience</span>
+      <h1>Modern. Präzise. Stilvoll.</h1>
+      <p>
+        Elite Barber kombiniert moderne Styles mit professioneller Präzision und einer entspannten Atmosphäre.
+        Für Männer, die Wert auf einen starken Look legen.
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn primary">Termin buchen</a>
+        <a href="#services" class="btn secondary">Mehr erfahren</a>
+      </div>
     </div>
   </header>
 
-  <section>
-    <h2 class="section-title">Unsere Services</h2>
+  <section id="services">
+    <div class="section-title">
+      <h2>Unsere Services</h2>
+      <p>Professionelle Pflege und moderne Styles.</p>
+    </div>
 
     <div class="services">
       <div class="card">
-        <h3>Haarschnitt</h3>
-        <p>Moderne und klassische Styles individuell angepasst.</p>
+        <h3>Premium Haircut</h3>
+        <p>Moderne und klassische Haarschnitte individuell auf deinen Stil angepasst.</p>
       </div>
 
       <div class="card">
-        <h3>Bartpflege</h3>
-        <p>Saubere Konturen und professionelle Pflege.</p>
+        <h3>Beard Styling</h3>
+        <p>Präzise Konturen, saubere Übergänge und professionelle Bartpflege.</p>
       </div>
 
       <div class="card">
-        <h3>Premium Styling</h3>
-        <p>Perfektes Finish für Alltag oder besondere Anlässe.</p>
+        <h3>Luxury Care</h3>
+        <p>Entspannte Atmosphäre, hochwertige Produkte und perfektes Finish.</p>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="about">
     <div class="about">
-      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Barber Shop">
+      <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1200&auto=format&fit=crop" alt="Barber">
 
-      <div>
-        <h2 class="section-title" style="text-align:left;">Über uns</h2>
+      <div class="about-content">
+        <h2>Mehr als nur ein Haarschnitt</h2>
+
         <p>
-          Elite Barber steht für moderne Styles, professionelle Beratung und eine entspannte Atmosphäre.
-          Unser Ziel ist es, dass jeder Kunde den Shop mit einem starken und selbstbewussten Look verlässt.
+          Bei Elite Barber geht es nicht nur um Haare. Wir schaffen einen modernen Ort,
+          an dem Stil, Qualität und Atmosphäre zusammenkommen.
         </p>
+
+        <p>
+          Unser Ziel ist es, dass jeder Kunde den Shop mit Selbstbewusstsein und einem perfekten Look verlässt.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>5+</h3>
+            <p>Jahre Erfahrung</p>
+          </div>
+
+          <div class="stat">
+            <h3>2k+</h3>
+            <p>Zufriedene Kunden</p>
+          </div>
+
+          <div class="stat">
+            <h3>4.9★</h3>
+            <p>Bewertung</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2 class="section-title">Kontakt</h2>
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Gallery</h2>
+      <p>Einblicke in unseren Barber Shop.</p>
+    </div>
 
-    <p>📍 Wien, Österreich</p>
-    <p>📞 +43 123 456789</p>
-    <p>✉️ info@elitebarber.at</p>
-    <br>
-    <a href="#" class="btn">Jetzt buchen</a>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1200&auto=format&fit=crop" alt="Barber 1">
+      <img src="https://images.unsplash.com/photo-1512690459411-b0fd1c86b8c8?q=80&w=1200&auto=format&fit=crop" alt="Barber 2">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200&auto=format&fit=crop" alt="Barber 3">
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Kontakt</h2>
+
+      <p>📍 Wien, Österreich</p>
+      <p>📞 +43 123 456789</p>
+      <p>✉️ info@elitebarber.at</p>
+      <br>
+
+      <a href="#" class="btn primary">Jetzt Termin vereinbaren</a>
+    </div>
   </section>
 
   <footer>
-    <p>© 2026 Elite Barber. Alle Rechte vorbehalten.</p>
+    <p>© 2026 Elite Barber — Modern Barber Experience</p>
   </footer>
 
 </body>
